@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRADING GPT BOT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#03070d;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;
+ background-image:radial-gradient(circle at 50% 35%,#12352b 0%,#07121b 35%,#03070d 75%);
+}
+header{padding:25px 10px;color:#5cffb0;font-size:23px;font-weight:bold}
+.sub{color:#91a6ad;font-size:12px}
+.radar{
+ width:230px;height:230px;border-radius:50%;
+ margin:35px auto 20px;position:relative;
+ border:2px solid #20e99a;
+ box-shadow:0 0 25px #00ff9d,inset 0 0 35px #00a66a;
+ background:repeating-radial-gradient(circle,transparent 0 32px,#174e42 33px 34px);
+ overflow:hidden;
+}
+.radar:after{
+ content:"";position:absolute;width:50%;height:50%;
+ top:0;left:50%;transform-origin:bottom left;
+ background:linear-gradient(45deg,transparent,#00ff9a66);
+ animation:scan 3s linear infinite;
+}
+@keyframes scan{to{transform:rotate(360deg)}}
+.cube{
+ position:absolute;z-index:2;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ font-size:65px;text-shadow:0 0 20px #00ff9d;
+}
+.panel{
+ margin:15px;padding:18px;border:1px solid #17634c;
+ border-radius:16px;background:#0a1720;
+}
+select,button{
+ width:100%;padding:15px;margin-top:12px;
+ border-radius:10px;border:1px solid #1bdc91;
+ background:#101f27;color:white;font-size:16px;
+}
+button{
+ background:linear-gradient(90deg,#087d51,#16d58a);
+ color:#001b12;font-weight:bold;
+}
+.status{color:#ffc85c;margin:18px;font-size:15px}
+.indicators{display:flex;justify-content:space-around;gap:8px}
+.indicators span{padding:12px 5px;background:#102a29;border-radius:9px;flex:1;font-size:12px}
+footer{padding:25px;color:#66818a;font-size:11px}
+</style>
+</head>
+<body>
+<header>🚀 TRADING GPT BOT</header>
+<div class="sub">ARTIFICIAL INTELLIGENCE • SPACE RADAR</div>
+
+<div class="radar">
+ <div class="cube">✧</div>
+</div>
+
+<div class="panel">
+ <h3>SPACE SCANNER</h3>
+ <select id="pair">
+  <option>AUD/USD OTC</option>
+  <option>EUR/USD OTC</option>
+  <option>GBP/USD OTC</option>
+  <option>USD/JPY OTC</option>
+  <option>EUR/GBP OTC</option>
+  <option>NZD/USD OTC</option>
+  <option>USD/CHF OTC</option>
+  <option>XAU/USD</option>
+ </select>
+ <div class="indicators">
+  <span>MACD<br>12,26,9</span>
+  <span>RSI<br>14</span>
+  <span>DONCHIAN<br>20</span>
+ </div>
+ <button id="scan">NEW SIGNAL</button>
+ <div class="status" id="status">SYSTEM READY — DATA CONNECTION REQUIRED</div>
+</div>
+
+<footer>
+ TRADING GPT BOT • REAL DATA ONLY<br>
+ No fabricated signals
+</footer>
+
+<script>
+document.getElementById("scan").onclick=()=>{
+ document.getElementById("status").textContent=
+ "CONNECTING TO REAL MARKET DATA...";
+ document.getElementById("scan").disabled=true;
+ setTimeout(()=>{
+ document.getElementById("status").textContent=
+ "DATA SERVER NOT CONNECTED — NO SIGNAL GENERATED";
+ document.getElementById("scan").disabled=false;
+ },1200);
+};
+</script>
+</body>
+</html>
